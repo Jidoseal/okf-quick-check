@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the JidoSeal Self-Check on one folder, on this machine, and reports the grade.
-# v2: grades against OKF Folder Criteria v1.0.0 (jidoseal 0.2.0 or later).
+# v2.1: grades against OKF Folder Criteria v1.1.0 (jidoseal 0.3.0; 0.2.0 grades against v1.0.0).
 # Inputs (environment): INPUT_PATH, INPUT_MIN_TIER (none|okf-certified|bronze|silver|gold), INPUT_VERSION.
 # Optional: JIDOSEAL_BIN (use this command instead of installing from PyPI; used by the tests).
 # Writes tier, criteria-version, score and the four coverage figures to $GITHUB_OUTPUT when set.
@@ -8,7 +8,7 @@ set -euo pipefail
 
 path="${INPUT_PATH:-.}"
 min_tier="${INPUT_MIN_TIER:-none}"
-version="${INPUT_VERSION:-0.2.0}"
+version="${INPUT_VERSION:-0.3.0}"
 
 case "$min_tier" in none|okf-certified|bronze|silver|gold) ;; *)
   echo "::error::min-tier must be none, okf-certified, bronze, silver or gold (got '$min_tier')"; exit 2;; esac
@@ -22,6 +22,7 @@ if [ -z "$bin" ]; then
   bin="$venv/bin/jidoseal"
 fi
 
+# `1.0.0` names the current set of tiers; jidoseal 0.3.0 accepts it and reports criteria 1.1.0.
 "$bin" --root "$path" --criteria 1.0.0
 
 # The grade comes from the manifest the scan just wrote, not from the printed lines.
@@ -35,7 +36,7 @@ try:
 except Exception:
     sys.exit(1)
 PY
-)" || { echo "::error::could not read the v1.0.0 grade from the manifest; jidoseal-version must be 0.2.0 or later"; exit 3; }
+)" || { echo "::error::could not read the grade from the manifest; jidoseal-version must be 0.2.0 or later"; exit 3; }
 read -r criteria tier score okf bronze silver gold <<<"$summary"
 
 rank() { case "$1" in none) echo 0;; okf-certified) echo 1;; bronze) echo 2;; silver) echo 3;; gold) echo 4;; esac; }

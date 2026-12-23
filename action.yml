@@ -1,5 +1,5 @@
 name: "JidoSeal OKF quick check"
-description: "Pick a folder, scan it: grade markdown against OKF Folder Criteria v1.0.0 (OKF Certified, Bronze, Silver, Gold)."
+description: "Pick a folder, scan it: grade markdown against OKF Folder Criteria v1.1.0 (OKF Certified, Bronze, Silver, Gold)."
 author: "JidoSeal"
 branding:
   icon: "check-circle"
@@ -10,13 +10,13 @@ inputs:
     required: false
     default: "."
   min-tier:
-    description: "Fail the step if the folder reaches a lower grade. One of none, okf-certified, bronze, silver, gold (OKF Folder Criteria v1.0.0)."
+    description: "Fail the step if the folder reaches a lower grade. One of none, okf-certified, bronze, silver, gold (OKF Folder Criteria v1.1.0)."
     required: false
     default: "none"
   jidoseal-version:
-    description: "Version of the jidoseal command-line tool from PyPI. 0.2.0 or later."
+    description: "Version of the jidoseal command-line tool from PyPI. 0.2.0 or later; before 0.3.0 the grade follows criteria v1.0.0."
     required: false
-    default: "0.2.0"
+    default: "0.3.0"
 outputs:
   tier:
     description: "Grade the whole folder reaches: gold, silver, bronze, okf-certified or none."
@@ -25,19 +25,19 @@ outputs:
     description: "Version of the OKF Folder Criteria the grade uses."
     value: ${{ steps.scan.outputs.criteria-version }}
   score:
-    description: "Mean of the four coverage figures, 0 to 100."
+    description: "Mean of the four coverage figures, over all scanned files, 0 to 100."
     value: ${{ steps.scan.outputs.score }}
   okf-certified-coverage:
-    description: "Percent of files meeting OKF Certified."
+    description: "Percent of scanned files meeting OKF Certified."
     value: ${{ steps.scan.outputs.okf-certified-coverage }}
   bronze-coverage:
-    description: "Percent of files meeting Bronze."
+    description: "Percent of scanned files meeting Bronze."
     value: ${{ steps.scan.outputs.bronze-coverage }}
   silver-coverage:
-    description: "Percent of files meeting Silver."
+    description: "Percent of scanned files meeting Silver."
     value: ${{ steps.scan.outputs.silver-coverage }}
   gold-coverage:
-    description: "Percent of files meeting Gold."
+    description: "Percent of scanned files meeting Gold."
     value: ${{ steps.scan.outputs.gold-coverage }}
 runs:
   using: "composite"
