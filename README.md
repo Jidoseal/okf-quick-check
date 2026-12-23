@@ -38,7 +38,7 @@ The grade and the coverage are also written to the job summary.
 ## What it does
 
 1. Creates a Python virtual environment on the runner and installs `jidoseal` from PyPI.
-2. Runs `jidoseal --root <path> --criteria 1.0.0`. The scan reads the YAML frontmatter of each `*.md` file under the folder.
+2. Runs `jidoseal --root <path> --criteria 1.0.0`. With 0.3.0 that option gives the v1.1.0 grade. The scan reads the YAML frontmatter of each `*.md` file under the folder.
 3. Reads the grade, score and coverage from the manifest the scan writes, and fails the step if the grade is below `min-tier`.
 
 A qualifying file is one with YAML frontmatter that parses and a non-empty `type`. The grades, per OKF Folder Criteria v1.1.0, look at the qualifying files:
